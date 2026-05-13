@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Brazos Barbershop — Austin, TX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#0A0907;
+      --bg2:#0F0D0A;
+      --text:#F2EDE4;
+      --gold:#C9A84B;
+      --gold-light:#E8C97A;
+      --gold-dim:rgba(201,168,75,0.15);
+      --muted:#6B6358;
+      --border:rgba(201,168,75,0.12);
+      --white:#FAF7F2;
+    }
+    html{scroll-behavior:smooth}
+    ::-webkit-scrollbar{width:3px}
+    ::-webkit-scrollbar-track{background:var(--bg)}
+    ::-webkit-scrollbar-thumb{background:var(--gold)}
+    body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden}
+
+    /* NAV */
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.4rem 4rem;background:rgba(10,9,7,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+    .nav-logo{font-family:'Playfair Display',serif;font-size:1.15rem;letter-spacing:.06em;color:var(--gold);text-decoration:none}
+    .nav-links{display:flex;gap:2.5rem;list-style:none;align-items:center}
+    .nav-links a{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+    .nav-links a:hover{color:var(--text)}
+    .nav-book{background:var(--gold);color:#0A0907 !important;padding:.55rem 1.3rem;font-weight:500 !important;transition:background .2s !important}
+    .nav-book:hover{background:var(--gold-light) !important}
+
+    /* HERO */
+    #hero{position:relative;height:100vh;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--border)}
+    .hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,168,75,0.04) 0%,transparent 50%),linear-gradient(to bottom,rgba(10,9,7,0) 60%,rgba(10,9,7,1) 100%);z-index:1}
+    .hero-lines{position:absolute;inset:0;z-index:0;overflow:hidden}
+    .hero-lines::before{content:'';position:absolute;top:0;left:40%;width:1px;height:100%;background:linear-gradient(to bottom,transparent,rgba(201,168,75,0.15),transparent)}
+    .hero-lines::after{content:'';position:absolute;top:50%;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(201,168,75,0.08),transparent)}
+    .hero-content{position:relative;z-index:2;padding:0 4rem;max-width:800px}
+    .hero-est{font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;opacity:0;animation:fadeUp .6s .5s ease forwards}
+    .hero-title{font-family:'Playfair Display',serif;font-size:clamp(3.5rem,8vw,8rem);line-height:.92;font-weight:900;margin-bottom:1.5rem;white-space:nowrap}
+    .hero-title .line{overflow:visible;display:block}
+    .hero-title .line span{display:block;opacity:0;transform:translateY(100%);animation:slideUp .9s cubic-bezier(.16,1,.3,1) forwards}
+    .hero-title .line:nth-child(1) span{animation-delay:.4s}
+    .hero-title .line:nth-child(2) span{animation-delay:.58s;color:var(--gold)}
+    .hero-sub{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-style:italic;color:var(--muted);margin-bottom:2.5rem;opacity:0;animation:fadeUp .8s 1s ease forwards;line-height:1.6}
+    .hero-btns{display:flex;gap:1rem;opacity:0;animation:fadeUp .8s 1.2s ease forwards}
+    .btn-primary{display:inline-block;padding:.9rem 2.2rem;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;background:var(--gold);color:#0A0907;text-decoration:none;font-weight:500;transition:background .3s,transform .3s}
+    .btn-primary:hover{background:var(--gold-light);transform:translateY(-2px)}
+    .btn-secondary{display:inline-block;padding:.9rem 2.2rem;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;border:1px solid rgba(201,168,75,0.4);color:var(--gold);text-decoration:none;transition:all .3s}
+    .btn-secondary:hover{border-color:var(--gold);background:var(--gold-dim)}
+    .hero-bottom{position:absolute;bottom:2.5rem;left:4rem;right:4rem;display:flex;justify-content:space-between;align-items:flex-end;opacity:0;animation:fadeUp .8s 1.5s ease forwards;z-index:2}
+    .hero-address{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);line-height:1.8}
+    .hero-scroll{display:flex;align-items:center;gap:.8rem;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+    .scroll-line{width:35px;height:1px;background:var(--gold);animation:blink 2s infinite}
+    .hero-big-text{position:absolute;bottom:-2rem;right:-1rem;font-family:'Playfair Display',serif;font-size:22rem;color:rgba(201,168,75,0.025);line-height:1;pointer-events:none;z-index:1;font-weight:900}
+
+    /* MARQUEE */
+    .marquee-wrap{padding:.7rem 0;overflow:hidden;white-space:nowrap;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg2)}
+    .marquee-track{display:inline-flex;animation:marquee 25s linear infinite}
+    .m-word{font-family:'Cormorant Garamond',serif;font-size:1rem;letter-spacing:.18em;color:var(--gold);padding:0 2.5rem;font-style:italic}
+    .m-dot{color:rgba(201,168,75,0.3)}
+
+    /* SERVICES */
+    #services{padding:9rem 4rem;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+    .services-header{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end;margin-bottom:5rem}
+    .section-label{font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem}
+    .section-heading{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4rem);font-weight:700;line-height:1.1}
+    .services-intro{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--muted);line-height:1.85;font-style:italic;align-self:end}
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+    .service-item{background:var(--bg);padding:2.5rem 2rem;border:none;transition:background .3s;position:relative;overflow:hidden}
+    .service-item::before{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--gold);transition:width .4s}
+    .service-item:hover{background:var(--bg2)}
+    .service-item:hover::before{width:100%}
+    .service-icon{font-size:1.4rem;margin-bottom:1.2rem;display:block}
+    .service-name{font-family:'Playfair Display',serif;font-size:1.25rem;margin-bottom:.4rem;font-weight:700}
+    .service-desc{font-size:.82rem;color:var(--muted);line-height:1.7;margin-bottom:1.2rem}
+    .service-price{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--gold)}
+
+    /* ABOUT */
+    #about{padding:9rem 4rem;border-bottom:1px solid var(--border);background:var(--bg2)}
+    .about-header{margin-bottom:5rem}
+    .barbers-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+    .barber-card{position:relative}
+    .barber-img-placeholder{width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,#1A1610,#0F0D0A);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:2rem;position:relative;overflow:hidden}
+    .barber-img-placeholder::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 30%,rgba(201,168,75,0.08),transparent 60%)}
+    .barber-initial{font-family:'Playfair Display',serif;font-size:8rem;color:rgba(201,168,75,0.12);font-weight:900}
+    .barber-num{position:absolute;top:1.5rem;right:1.5rem;font-family:'DM Sans',sans-serif;font-size:.65rem;letter-spacing:.2em;color:rgba(201,168,75,0.4)}
+    .barber-name{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;margin-bottom:.3rem}
+    .barber-title{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem}
+    .barber-bio{font-size:.9rem;color:var(--muted);line-height:1.9}
+    .barber-divider{width:40px;height:1px;background:var(--gold);margin:1.2rem 0}
+
+    /* HOURS & LOCATION */
+    #info{padding:9rem 4rem;border-bottom:1px solid var(--border)}
+    .info-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--border)}
+    .info-card{background:var(--bg);padding:3rem 2.5rem}
+    .info-title{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;margin-bottom:1.5rem}
+    .info-line{display:flex;justify-content:space-between;align-items:baseline;padding:.6rem 0;border-bottom:1px solid rgba(201,168,75,0.07);font-size:.88rem}
+    .info-day{color:var(--muted);font-size:.8rem;letter-spacing:.05em}
+    .info-time{color:var(--text)}
+    .info-detail{font-size:.9rem;color:var(--muted);line-height:1.9;margin-bottom:.8rem}
+    .info-detail a{color:var(--gold);text-decoration:none}
+    .info-detail a:hover{text-decoration:underline}
+    .map-placeholder{width:100%;height:160px;background:linear-gradient(135deg,#1A1610,#0F0D0A);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin-top:1.5rem;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+
+    /* BOOK CTA */
+    #book{padding:9rem 4rem;text-align:center;position:relative;overflow:hidden;background:var(--bg2);border-bottom:1px solid var(--border)}
+    .book-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(201,168,75,0.05),transparent 70%);pointer-events:none}
+    .book-heading{font-family:'Playfair Display',serif;font-size:clamp(3rem,8vw,7rem);font-weight:900;line-height:.95;margin-bottom:1.5rem}
+    .book-heading em{font-style:italic;color:var(--gold)}
+    .book-sub{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-style:italic;color:var(--muted);margin-bottom:3rem}
+    .book-phone{font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold);margin-top:2rem;display:block;text-decoration:none}
+    .book-phone:hover{color:var(--gold-light)}
+
+    /* FOOTER */
+    footer{padding:2.5rem 4rem;display:flex;justify-content:space-between;align-items:center}
+    footer p{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .footer-logo{font-family:'Playfair Display',serif;font-size:1rem;color:var(--gold)}
+
+    /* ANIMATIONS */
+    @keyframes slideUp{to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+    /* REVEALS */
+    .reveal,.reveal-l,.reveal-r{opacity:0;transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+    .reveal{transform:translateY(28px)}
+    .reveal-l{transform:translateX(-30px)}
+    .reveal-r{transform:translateX(30px)}
+    .reveal.on,.reveal-l.on,.reveal-r.on{opacity:1;transform:none}
+    .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+    @media(max-width:768px){
+      nav{padding:1.2rem 1.5rem}.nav-links{display:none}
+      #hero .hero-content,.hero-bottom{padding-left:1.5rem;padding-right:1.5rem}
+      #services,#about,#info,#book{padding:6rem 1.5rem}
+      .services-header,.barbers-grid{grid-template-columns:1fr}
+      .services-grid{grid-template-columns:1fr}
+      .info-grid{grid-template-columns:1fr}
+      footer{padding:2rem 1.5rem;flex-direction:column;gap:1rem;text-align:center}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">Brazos Barbershop</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">Our Barbers</a></li>
+    <li><a href="#info">Hours</a></li>
+    <li><a href="#book" class="nav-book">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-lines"></div>
+  <div class="hero-bg"></div>
+  <div class="hero-big-text">B</div>
+  <div class="hero-content">
+    <p class="hero-est">Est. 2021 &nbsp;·&nbsp; Downtown Austin</p>
+    <h1 class="hero-title">
+      <span class="line"><span>Brazos</span></span>
+      <span class="line"><span>Barbershop</span></span>
+    </h1>
+    <p class="hero-sub">Classic barbering in the heart of Austin, Texas.<br/>Precision cuts, clean lines, and a chair you'll come back to.</p>
+    <div class="hero-btns">
+      <a href="https://www.brazosbarbershop.com/booking" target="_blank" class="btn-primary">Book an Appointment</a>
+      <a href="#services" class="btn-secondary">Our Services</a>
+    </div>
+  </div>
+  <div class="hero-bottom">
+    <div class="hero-address">
+      714 Brazos Street &nbsp;·&nbsp; Austin, TX 78701<br/>
+      Mon–Thu: 8am–6pm &nbsp;·&nbsp; Fri: 8am–2:30pm
+    </div>
+    <div class="hero-scroll"><div class="scroll-line"></div>Scroll</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="m-word">Classic Cuts</span><span class="m-word m-dot">✦</span>
+    <span class="m-word">Precision Fades</span><span class="m-word m-dot">✦</span>
+    <span class="m-word">Downtown Austin</span><span class="m-word m-dot">✦</span>
+    <span class="m-word">Est. 2021</span><span class="m-word m-dot">✦</span>
+    <span class="m-word">Beard Trims</span><span class="m-word m-dot">✦</span>
+    <span class="m-word">Hot Towel Shave</span><span class="m-word m-dot">✦</span>
+    <span class="m-word">714 Brazos Street</span><span class="m-word m-dot">✦</span>
+    <span class="m-word">Classic Cuts</span><span class="m-word m-dot">✦</span>
+    <span class="m-word">Precision Fades</span><span class="m-word m-dot">✦</span>
+    <span class="m-word">Downtown Austin</span><span class="m-word m-dot">✦</span>
+    <span class="m-word">Est. 2021</span><span class="m-word m-dot">✦</span>
+    <span class="m-word">Beard Trims</span><span class="m-word m-dot">✦</span>
+    <span class="m-word">Hot Towel Shave</span><span class="m-word m-dot">✦</span>
+    <span class="m-word">714 Brazos Street</span><span class="m-word m-dot">✦</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div class="reveal-l">
+      <p class="section-label">What We Offer</p>
+      <h2 class="section-heading">Services &amp;<br/>Pricing</h2>
+    </div>
+    <p class="services-intro reveal-r d2">"Every cut is focused, efficient, and tailored to the individual — clean lines, balanced proportions, and a haircut that grows out well."</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-item reveal d1">
+      <span class="service-icon">✂️</span>
+      <div class="service-name">Haircut</div>
+      <p class="service-desc">Classic precision cut tailored to your style. Clean lines that hold their shape.</p>
+      <div class="service-price">$40</div>
+    </div>
+    <div class="service-item reveal d2">
+      <span class="service-icon">⚡</span>
+      <div class="service-name">Fade</div>
+      <p class="service-desc">Tight, seamless fades from skin to length. A Brazos specialty.</p>
+      <div class="service-price">$45</div>
+    </div>
+    <div class="service-item reveal d3">
+      <span class="service-icon">🪒</span>
+      <div class="service-name">Haircut + Beard</div>
+      <p class="service-desc">Full cut with beard trim and shape-up. The complete package.</p>
+      <div class="service-price">$55</div>
+    </div>
+    <div class="service-item reveal d1">
+      <span class="service-icon">🧔</span>
+      <div class="service-name">Beard Trim</div>
+      <p class="service-desc">Precise beard sculpting and cleanup. Sharp lines, natural shape.</p>
+      <div class="service-price">$25</div>
+    </div>
+    <div class="service-item reveal d2">
+      <span class="service-icon">🔥</span>
+      <div class="service-name">Hot Towel Shave</div>
+      <p class="service-desc">The classic straight razor experience with a warm towel finish.</p>
+      <div class="service-price">$50</div>
+    </div>
+    <div class="service-item reveal d3">
+      <span class="service-icon">👦</span>
+      <div class="service-name">Kids Cut</div>
+      <p class="service-desc">Clean, easy cuts for the little ones. 12 &amp; under.</p>
+      <div class="service-price">$30</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-header reveal">
+    <p class="section-label">The Team</p>
+    <h2 class="section-heading">Your Barbers</h2>
+  </div>
+  <div class="barbers-grid">
+    <div class="barber-card reveal-l d1">
+      <div class="barber-img-placeholder">
+        <div class="barber-initial">R</div>
+        <div class="barber-num">01 / 02</div>
+      </div>
+      <div class="barber-name">Russell Firestone</div>
+      <div class="barber-title">Co-Founder &amp; Master Barber</div>
+      <div class="barber-divider"></div>
+      <p class="barber-bio">One of the rare Austin natives who has watched the skyline change as much as the hairstyles. Born and raised in the capital city, Russell learned the trade in Akron, Ohio before returning home to spend four years refining his craft at Good Life Barber Shop downtown — then co-founding Brazos in 2021. Over a decade behind the chair, his approach is simple: clean lines, balanced proportions, and a cut that holds its shape long after you leave.</p>
+    </div>
+    <div class="barber-card reveal-r d2">
+      <div class="barber-img-placeholder">
+        <div class="barber-initial">M</div>
+        <div class="barber-num">02 / 02</div>
+      </div>
+      <div class="barber-name">Matt Matthews</div>
+      <div class="barber-title">Co-Founder &amp; Master Barber</div>
+      <div class="barber-divider"></div>
+      <p class="barber-bio">Originally from Arkansas, Matt got his start in a 100-year-old barbershop in Manhattan — learning the craft where it's been perfected for generations. He's called Austin home since 2017, and co-founded Brazos to bring that old-school New York precision to the heart of Texas. When he's not behind the chair, you'll find him fishing, grilling, and spending time with his family.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS & LOCATION -->
+<section id="info">
+  <div class="reveal" style="margin-bottom:4rem">
+    <p class="section-label">Find Us</p>
+    <h2 class="section-heading">Hours &amp; Location</h2>
+  </div>
+  <div class="info-grid">
+    <div class="info-card reveal d1">
+      <div class="info-title">Hours</div>
+      <div class="info-line"><span class="info-day">Monday</span><span class="info-time">8:00am – 6:00pm</span></div>
+      <div class="info-line"><span class="info-day">Tuesday</span><span class="info-time">8:00am – 6:00pm</span></div>
+      <div class="info-line"><span class="info-day">Wednesday</span><span class="info-time">8:00am – 6:00pm</span></div>
+      <div class="info-line"><span class="info-day">Thursday</span><span class="info-time">8:00am – 6:00pm</span></div>
+      <div class="info-line"><span class="info-day">Friday</span><span class="info-time">8:00am – 2:30pm</span></div>
+      <div class="info-line"><span class="info-day">Saturday</span><span class="info-time" style="color:var(--muted)">Closed</span></div>
+      <div class="info-line"><span class="info-day">Sunday</span><span class="info-time" style="color:var(--muted)">Closed</span></div>
+    </div>
+    <div class="info-card reveal d2">
+      <div class="info-title">Location</div>
+      <p class="info-detail">714 Brazos Street<br/>Austin, TX 78701</p>
+      <p class="info-detail">Located in downtown Austin, steps from the Capitol and the heart of 6th Street.</p>
+      <div class="map-placeholder">📍 Downtown Austin</div>
+    </div>
+    <div class="info-card reveal d3">
+      <div class="info-title">Contact</div>
+      <p class="info-detail">Phone:<br/><a href="tel:7374005251">(737) 400-5251</a></p>
+      <p class="info-detail">Email:<br/><a href="mailto:brazosbarbershop@gmail.com">brazosbarbershop@gmail.com</a></p>
+      <p class="info-detail" style="margin-top:2rem;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:rgba(201,168,75,0.6);">"Walk-ins welcome. Appointments recommended."</p>
+      <a href="https://www.brazosbarbershop.com/booking" target="_blank" class="btn-primary" style="display:inline-block;margin-top:2rem;font-size:.68rem">Book Online →</a>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK CTA -->
+<section id="book">
+  <div class="book-bg"></div>
+  <p class="section-label reveal">Ready?</p>
+  <h2 class="book-heading reveal d1">Book Your<br/><em>Perfect Cut</em></h2>
+  <p class="book-sub reveal d2">Walk-ins welcome. Appointments always appreciated.</p>
+  <div class="reveal d3">
+    <a href="https://www.brazosbarbershop.com/booking" target="_blank" class="btn-primary">Book an Appointment</a>
+  </div>
+  <a href="tel:7374005251" class="book-phone reveal d4">(737) 400-5251</a>
+</section>
+
+<footer>
+  <span class="footer-logo">Brazos Barbershop</span>
+  <p>714 Brazos Street, Austin TX 78701</p>
+  <p>© 2026 Brazos Barbershop</p>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); });
+},{threshold:.12});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
